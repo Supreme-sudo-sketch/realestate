@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SafeStay – Trusted Real Estate Platform</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #f97316;
+      --bg: #f3f4f6;
+      --text: #111827;
+      --muted: #6b7280;
+      --white: #ffffff;
+      --danger: #dc2626;
+      --radius: 10px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.96);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--primary);
+    }
+
+    .logo-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 0.9rem;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-auth {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+      white-space: nowrap;
+    }
+
+    .btn-outline {
+      border-color: #d1d5db;
+      background: transparent;
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      background: #e5e7eb;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    /* HERO */
+    .hero {
+      max-width: 1100px;
+      margin: 2rem auto 1rem;
+      padding: 1rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #e0f2fe;
+      border-radius: 999px;
+      padding: 0.2rem 0.75rem;
+      font-size: 0.75rem;
+      color: #0369a1;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 3vw + 1rem, 2.8rem);
+      line-height: 1.1;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero-subtitle {
+      font-size: 0.98rem;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+      max-width: 30rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .hero-note span {
+      color: var(--danger);
+      font-size: 0.9rem;
+    }
+
+    .hero-highlight {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .hero-highlight div strong {
+      display: block;
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+
+    /* HERO CARD */
+    .hero-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 1.2rem;
+      box-shadow: 0 10px 35px rgba(15, 23, 42, 0.1);
+      border: 1px solid #e5e7eb;
+    }
+
+    .hero-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-card-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .hero-card-tag {
+      font-size: 0.7rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: #ecfdf5;
+      color: #15803d;
+    }
+
+    .trust-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.7rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      margin-bottom: 0.75rem;
+    }
+
+    .property-card {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #e5e7eb;
+      margin-bottom: 0.9rem;
+      background: #f9fafb;
+    }
+
+    .property-image {
+      height: 140px;
+      background: linear-gradient(135deg, #1d4ed8, #0ea5e9);
+      position: relative;
+    }
+
+    .image-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(255,255,255,0.45), transparent);
+    }
+
+    .image-label {
+      position: absolute;
+      bottom: 0.6rem;
+      left: 0.6rem;
+      background: rgba(15, 23, 42, 0.75);
+      color: white;
+      font-size: 0.7rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 999px;
+    }
+
+    .property-content {
+      padding: 0.7rem 0.8rem 0.8rem;
+      font-size: 0.8rem;
+    }
+
+    .property-title-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.3rem;
+    }
+
+    .property-title-row strong {
+      font-size: 0.9rem;
+    }
+
+    .property-price {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .property-meta {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 0.75rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .danger-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.35rem;
+      font-size: 0.73rem;
+      color: var(--danger);
+      background: #fef2f2;
+      border-radius: 8px;
+      padding: 0.35rem 0.45rem;
+    }
+
+    .danger-note span {
+      font-weight: 700;
+    }
+
+    .mini-steps {
+      margin-top: 0.6rem;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .mini-steps ol {
+      padding-left: 1rem;
+      margin-top: 0.25rem;
+    }
+
+    /* PROBLEMS SECTION */
+    .section {
+      max-width: 1100px;
+      margin: 1rem auto 0;
+      padding: 0 1rem 2rem;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.3rem;
+    }
+
+    .section-header p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-width: 32rem;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: #e5e7eb;
+      color: #374151;
+    }
+
+    .grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 0.9rem;
+      border: 1px solid #e5e7eb;
+      font-size: 0.86rem;
+    }
+
+    .card h3 {
+      font-size: 0.95rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .card small {
+      font-size: 0.75rem;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    .card ul {
+      margin-top: 0.25rem;
+      padding-left: 1rem;
+      color: var(--muted);
+    }
+
+    /* CTA SECTION */
+    .cta {
+      background: linear-gradient(135deg, #1d4ed8, #0ea5e9);
+      color: white;
+      border-radius: 16px;
+      padding: 1.5rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1rem;
+      gap: 1rem;
+    }
+
+    .cta h2 {
+      font-size: 1.3rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .cta p {
+      font-size: 0.88rem;
+      opacity: 0.9;
+      max-width: 24rem;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn-light {
+      background: white;
+      color: #1f2937;
+      border-radius: 999px;
+      padding: 0.5rem 1rem;
+      border: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .btn-light:hover {
+      background: #f3f4f6;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      color: white;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(15, 23, 42, 0.18);
+    }
+
+    footer {
+      margin-top: 1.5rem;
+      padding: 1rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* RESPONSIVENESS */
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero {
+        margin-top: 1.25rem;
+      }
+
+      .hero-badge {
+        margin-top: 0.5rem;
+      }
+
+      .grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding-inline: 0.9rem;
+      }
+
+      .grid-3,
+      .grid-2 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .cta {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="logo">
+        <div class="logo-icon">S</div>
+        <span>SafeStay</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#problems">Why SafeStay?</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#properties">Sample listings</a>
+      </nav>
+      <div class="nav-auth">
+        <!-- Update hrefs to your actual pages -->
+        <a href="login.html" class="btn btn-outline">Login</a>
+        <a href="register.html" class="btn btn-primary">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <!-- Left: text -->
+    <div>
+      <div class="hero-badge">
+        🏠 Real Estate • Agent Verification
+      </div>
+      <h1>
+        Find a home with
+        <span>verified agents</span>, not scammers.
+      </h1>
+      <p class="hero-subtitle">
+        SafeStay reduces fraud from unregulated and unprofessional agents by
+        showing only verified property listings, trusted agent profiles, and transparent
+        information — all in one place.
+      </p>
+
+      <div class="hero-actions">
+        <a href="register.html" class="btn btn-primary">
+          Get started now →
+        </a>
+        <a href="#problems" class="btn btn-outline">
+          Why we built this
+        </a>
+      </div>
+
+      <p class="hero-note">
+        <span>!</span>
+        Many tenants lose money every year to fake “agents”, viewing fees, and
+        non-existent properties. SafeStay is designed to solve this problem.
+      </p>
+
+      <div class="hero-highlight">
+        <div>
+          <strong>Verified agent profiles</strong>
+          Ratings, reviews, and status to help users identify who to trust.
+        </div>
+        <div>
+          <strong>Transparent property details</strong>
+          Clear pricing, location hints, and key features on each listing.
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: illustrative card -->
+    <div class="hero-card">
+      <div class="hero-card-header">
+        <div class="hero-card-title">Example Listing</div>
+        <span class="hero-card-tag">Verified agent ✅</span>
+      </div>
+
+      <div class="trust-chip">
+        🔍 No unregulated agents • No fake listings
+      </div>
+
+      <div class="property-card">
+        <div class="property-image">
+          <div class="image-overlay"></div>
+          <div class="image-label">2 Bedroom Apartment • Nairobi</div>
+        </div>
+        <div class="property-content">
+          <div class="property-title-row">
+            <strong>GreenView Court</strong>
+            <span class="property-price">Ksh 45,000 / month</span>
+          </div>
+          <div class="property-meta">
+            <span>Agent: Jane Mwangi</span>
+            <span>★ 4.7 (38 reviews)</span>
+          </div>
+          <div class="danger-note">
+            <span>⚠</span>
+            <p>
+              Without verification, this same unit could be advertised by fake
+              “agents” charging viewing fees and deposits for a house they don’t manage.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mini-steps">
+        How SafeStay helps you:
+        <ol>
+          <li>Browse properties from verified agents only.</li>
+          <li>Check agent ratings before you visit or pay anything.</li>
+          <li>Save favorites and compare options from your dashboard.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEMS SECTION -->
+  <section id="problems" class="section">
+    <div class="section-header">
+      <div>
+        <h2>The problem with unregulated real estate agents</h2>
+        <p>
+          Today, anyone can wake up and call themselves an “agent”. There are no clear
+          checks, no structured ratings, and no central place for tenants and buyers to
+          verify who they are dealing with.
+        </p>
+      </div>
+      <span class="tag">Problem statement</span>
+    </div>
+
+    <div class="grid grid-3">
+      <div class="card">
+        <h3>Fraud & fake listings</h3>
+        <small>Scams & financial loss</small>
+        <p>
+          Tenants and buyers are frequently exposed to fake houses, non-existent
+          plots, and deposits paid to strangers who disappear after receiving money.
+        </p>
+      </div>
+      <div class="card">
+        <h3>No accountability</h3>
+        <small>No regulation, no records</small>
+        <p>
+          Most “agents” operate without licenses, offices, or digital profiles, making it
+          hard to report, track, or avoid repeat offenders.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Poor information & service</h3>
+        <small>Hidden fees & confusion</small>
+        <p>
+          Wrong prices, incomplete details, hidden viewing fees, and delayed
+          communication waste time and create frustration for both clients and
+          genuine landlords.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS / SOLUTION SECTION -->
+  <section id="how-it-works" class="section">
+    <div class="section-header">
+      <div>
+        <h2>How SafeStay responds to this problem</h2>
+        <p>
+          Our platform focuses on trust first. Even in this frontend prototype, every
+          part of the user interface is designed around verification, transparency, and a
+          smoother experience for tenants, buyers, and owners.
+        </p>
+      </div>
+      <span class="tag">Solution overview</span>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Agent profiles & verification</h3>
+        <p>
+          Each agent has a dedicated profile which can show their name, contact
+          details, properties listed, and a verification badge. In a full system, this
+          would be linked to official registration data and user reviews.
+        </p>
+        <ul>
+          <li>Verified vs. unverified status</li>
+          <li>Average rating from clients</li>
+          <li>History of properties handled</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Clean dashboards & property browsing</h3>
+        <p>
+          Users can sign up, log in, and access a structured dashboard to browse
+          listings, save favorites, and manage their search — without dealing directly
+          with random numbers from WhatsApp status posts.
+        </p>
+        <ul>
+          <li>Dashboard showing saved properties</li>
+          <li>Sections for rentals vs. properties for sale</li>
+          <li>Future-ready for messaging and booking</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAMPLE PROPERTIES SECTION -->
+  <section id="properties" class="section">
+    <div class="section-header">
+      <div>
+        <h2>Sample properties (static data for this lab)</h2>
+        <p>
+          For this assignment, the listings below are purely frontend examples. Later,
+          they can be powered by real APIs, search filters, and backend logic.
+        </p>
+      </div>
+      <span class="tag">UI demo only</span>
+    </div>
+
+    <div class="grid grid-3">
+      <div class="card">
+        <h3>1 Bedroom Studio – Westlands</h3>
+        <small>Agent: Verified • ★ 4.5</small>
+        <p><strong>Ksh 32,000 / month</strong></p>
+        <p>Modern studio with Wi-Fi, security, and parking included.</p>
+      </div>
+      <div class="card">
+        <h3>2 Bedroom Apartment – Rongai</h3>
+        <small>Agent: Pending verification</small>
+        <p><strong>Ksh 25,000 / month</strong></p>
+        <p>Spacious unit suitable for students and young professionals.</p>
+      </div>
+      <div class="card">
+        <h3>3 Bedroom Maisonette – Syokimau</h3>
+        <small>Agent: Verified • ★ 4.9</small>
+        <p><strong>Ksh 12.8M (sale)</strong></p>
+        <p>Gated community, paved roads, borehole water, and backup power.</p>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta">
+      <div>
+        <h2>Start designing your own SafeStay experience</h2>
+        <p>
+          Use this landing page as the entry point to your registration, login, and
+          dashboard pages. In your final project, these screens will work together to
+          reduce fraud from unregulated agents.
+        </p>
+      </div>
+      <div class="cta-actions">
+        <a href="register.html" class="btn-light">Create account</a>
+        <a href="login.html" class="btn-ghost">I already have an account</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    SafeStay – Real Estate Listing & Agent Verification Prototype · Frontend Lab Work
+  </footer>
+</body>
+</html>

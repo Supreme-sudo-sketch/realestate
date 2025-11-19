@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SafeStay – Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #f97316;
+      --bg: #f3f4f6;
+      --text: #111827;
+      --muted: #6b7280;
+      --white: #ffffff;
+      --radius: 12px;
+      --danger: #dc2626;
+      --success: #16a34a;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid #e5e7eb;
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav-inner {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 0.6rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+
+    .logo-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #2563eb, #f97316);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 0.85rem;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-user {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.85rem;
+    }
+
+    .user-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #e0f2fe;
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      color: #0369a1;
+    }
+
+    .logout-link {
+      font-size: 0.8rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .logout-link:hover {
+      color: var(--danger);
+    }
+
+    /* LAYOUT */
+    .page {
+      flex: 1;
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 1.75rem;
+      display: grid;
+      grid-template-columns: minmax(0, 2.1fr) minmax(0, 1.1fr);
+      gap: 1.25rem;
+    }
+
+    .main-column {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .side-column {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 7px 25px rgba(15, 23, 42, 0.06);
+      padding: 1rem 1.1rem;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+      gap: 0.5rem;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .card-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      white-space: nowrap;
+    }
+
+    /* WELCOME SECTION */
+    .welcome-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .welcome-text h1 {
+      font-size: 1.3rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .welcome-text p {
+      font-size: 0.87rem;
+      color: var(--muted);
+    }
+
+    .welcome-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.75rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .quick-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.5rem;
+    }
+
+    .btn {
+      border-radius: 999px;
+      border: 1px solid #d1d5db;
+      padding: 0.4rem 0.85rem;
+      font-size: 0.8rem;
+      background: #f9fafb;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.4);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn:hover {
+      background: #e5e7eb;
+    }
+
+    /* STATS */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.8rem;
+      margin-top: 0.75rem;
+    }
+
+    .stat-card {
+      border-radius: 10px;
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
+      padding: 0.6rem 0.7rem;
+      font-size: 0.8rem;
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 0.75rem;
+      margin-bottom: 0.1rem;
+    }
+
+    .stat-value {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .stat-pill {
+      font-size: 0.7rem;
+      margin-top: 0.1rem;
+      color: #166534;
+    }
+
+    /* VERIFIED AGENTS */
+    .agents-list {
+      display: grid;
+      gap: 0.7rem;
+      font-size: 0.83rem;
+    }
+
+    .agent-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.45rem 0.55rem;
+      border-radius: 999px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+    }
+
+    .agent-main {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .agent-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #1d4ed8, #0ea5e9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 0.8rem;
+    }
+
+    .agent-name {
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .agent-meta {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .agent-verification {
+      font-size: 0.75rem;
+      color: #16a34a;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      white-space: nowrap;
+    }
+
+    .agent-verification.unverified {
+      color: #b45309;
+    }
+
+    /* PROPERTIES GRID */
+    .props-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    .property-card {
+      border-radius: 10px;
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
+      padding: 0.7rem 0.75rem;
+      font-size: 0.82rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .property-title {
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+
+    .property-location {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .property-price {
+      font-size: 0.85rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .property-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .property-badge {
+      font-size: 0.7rem;
+      padding: 0.1rem 0.5rem;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    /* RECENT ACTIVITY */
+    .activity-list {
+      display: grid;
+      gap: 0.55rem;
+      font-size: 0.8rem;
+    }
+
+    .activity-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-radius: 999px;
+      padding: 0.4rem 0.6rem;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+    }
+
+    .activity-main {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .activity-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+
+    .activity-time {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    /* SAVED PROPERTIES (LIST STYLE) */
+    .saved-list {
+      display: grid;
+      gap: 0.6rem;
+      font-size: 0.8rem;
+    }
+
+    .saved-item {
+      border-radius: 10px;
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
+      padding: 0.55rem 0.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .saved-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .saved-name {
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .saved-agent {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .saved-actions {
+      font-size: 0.75rem;
+      color: var(--primary);
+      display: flex;
+      gap: 0.6rem;
+      margin-top: 0.1rem;
+    }
+
+    .saved-actions span {
+      cursor: pointer;
+    }
+
+    .saved-actions span:hover {
+      text-decoration: underline;
+    }
+
+    /* TIPS */
+    .tips-list {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .tips-list li {
+      margin-bottom: 0.35rem;
+    }
+
+    .tips-list strong {
+      color: var(--text);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding: 0.75rem 0.5rem 1rem;
+    }
+
+    @media (max-width: 960px) {
+      .page {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+
+      .page {
+        padding-inline: 0.9rem;
+      }
+
+      .props-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="logo">
+        <div class="logo-icon">S</div>
+        <span>SafeStay</span>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Landing</a>
+        <a href="register.html">Register</a>
+        <a href="login.html">Login</a>
+      </nav>
+      <div class="nav-user">
+        <div class="user-pill">
+          <!-- In real PHP: <?php echo $_SESSION['first_name']; ?> -->
+          👋 <span id="userName">Jane</span>
+        </div>
+        <span class="logout-link" onclick="logout()">Logout</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAGE CONTENT -->
+  <main class="page">
+    <!-- MAIN COLUMN -->
+    <section class="main-column">
+      <!-- Welcome & stats -->
+      <article class="card">
+        <div class="welcome-top">
+          <div class="welcome-text">
+            <div class="welcome-badge">
+              ✅ Dashboard • Verified agents only
+            </div>
+            <h1>Welcome back, <span id="userNameHeading">Jane</span></h1>
+            <p>
+              This is your SafeStay dashboard. Browse verified properties, track your saved
+              homes, and avoid unregulated, unprofessional agents.
+            </p>
+          </div>
+        </div>
+
+        <div class="quick-actions">
+          <button class="btn btn-primary">🔎 Browse verified rentals</button>
+          <button class="btn">🏡 Properties for sale</button>
+          <button class="btn">⭐ View my saved homes</button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Verified agents visible</div>
+            <div class="stat-value">12</div>
+            <div class="stat-pill">No unverified “random numbers” here</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Saved properties</div>
+            <div class="stat-value">3</div>
+            <div class="stat-pill">You can compare safely</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Suspicious listings blocked</div>
+            <div class="stat-value">5</div>
+            <div class="stat-pill">Flagged before you pay</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Recommended properties -->
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Recommended properties</h2>
+            <p class="card-sub">
+              Static demo data for this lab – in a full system, this would be personalized.
+            </p>
+          </div>
+          <span class="tag">For you</span>
+        </div>
+
+        <div class="props-grid">
+          <div class="property-card">
+            <div class="property-title">1 Bedroom Studio – Westlands</div>
+            <div class="property-location">Close to CBD • Wi-Fi • Parking</div>
+            <div class="property-price">Ksh 32,000 / month</div>
+            <div class="property-meta-row">
+              <span>Agent: Jane Mwangi (Verified)</span>
+              <span class="property-badge">★ 4.5</span>
+            </div>
+          </div>
+
+          <div class="property-card">
+            <div class="property-title">2 Bedroom Apartment – Rongai</div>
+            <div class="property-location">Ideal for students & young workers</div>
+            <div class="property-price">Ksh 25,000 / month</div>
+            <div class="property-meta-row">
+              <span>Agent: Brian Otieno (Verified)</span>
+              <span class="property-badge">★ 4.2</span>
+            </div>
+          </div>
+
+          <div class="property-card">
+            <div class="property-title">Bedsitter – Juja</div>
+            <div class="property-location">Walking distance to campus</div>
+            <div class="property-price">Ksh 12,000 / month</div>
+            <div class="property-meta-row">
+              <span>Agent: Campus Homes (Verified)</span>
+              <span class="property-badge">★ 4.8</span>
+            </div>
+          </div>
+
+          <div class="property-card">
+            <div class="property-title">3 Bedroom Maisonette – Syokimau</div>
+            <div class="property-location">Gated estate • Security • Borehole</div>
+            <div class="property-price">Ksh 12.8M (sale)</div>
+            <div class="property-meta-row">
+              <span>Agent: Elite Realty (Verified)</span>
+              <span class="property-badge">★ 4.9</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Recent activity -->
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Recent activity</h2>
+            <p class="card-sub">
+              Summary of your latest browsing actions on the platform (static for now).
+            </p>
+          </div>
+        </div>
+
+        <div class="activity-list">
+          <div class="activity-item">
+            <div class="activity-main">
+              <div class="activity-dot"></div>
+              <span>Viewed “1 Bedroom Studio – Westlands”.</span>
+            </div>
+            <span class="activity-time">5 mins ago</span>
+          </div>
+
+          <div class="activity-item">
+            <div class="activity-main">
+              <div class="activity-dot"></div>
+              <span>Saved “Bedsitter – Juja” to favorites.</span>
+            </div>
+            <span class="activity-time">20 mins ago</span>
+          </div>
+
+          <div class="activity-item">
+            <div class="activity-main">
+              <div class="activity-dot"></div>
+              <span>Filtered listings to “Verified agents only”.</span>
+            </div>
+            <span class="activity-time">Today</span>
+          </div>
+
+          <div class="activity-item">
+            <div class="activity-main">
+              <div class="activity-dot"></div>
+              <span>Read tips on avoiding fake agents.</span>
+            </div>
+            <span class="activity-time">Yesterday</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- SIDE COLUMN -->
+    <aside class="side-column">
+      <!-- Verified agents -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Top verified agents</h2>
+            <p class="card-sub">Agents who have passed verification checks.</p>
+          </div>
+          <span class="tag">Verified</span>
+        </div>
+
+        <div class="agents-list">
+          <div class="agent-row">
+            <div class="agent-main">
+              <div class="agent-avatar">JM</div>
+              <div>
+                <div class="agent-name">Jane Mwangi</div>
+                <div class="agent-meta">Nairobi • 38 reviews • ★ 4.7</div>
+              </div>
+            </div>
+            <div class="agent-verification">
+              ✅ Verified
+            </div>
+          </div>
+
+          <div class="agent-row">
+            <div class="agent-main">
+              <div class="agent-avatar">BO</div>
+              <div>
+                <div class="agent-name">Brian Otieno</div>
+                <div class="agent-meta">Ongata Rongai • 22 reviews • ★ 4.4</div>
+              </div>
+            </div>
+            <div class="agent-verification">
+              ✅ Verified
+            </div>
+          </div>
+
+          <div class="agent-row">
+            <div class="agent-main">
+              <div class="agent-avatar">CH</div>
+              <div>
+                <div class="agent-name">Campus Homes</div>
+                <div class="agent-meta">Juja • 19 reviews • ★ 4.8</div>
+              </div>
+            </div>
+            <div class="agent-verification">
+              ✅ Verified
+            </div>
+          </div>
+
+          <div class="agent-row">
+            <div class="agent-main">
+              <div class="agent-avatar">MR</div>
+              <div>
+                <div class="agent-name">“Mike – WhatsApp only”</div>
+                <div class="agent-meta">No office • No reviews</div>
+              </div>
+            </div>
+            <div class="agent-verification unverified">
+              ⚠ Not verified
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Saved properties -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">My saved properties</h2>
+            <p class="card-sub">Static example data for this frontend lab.</p>
+          </div>
+        </div>
+
+        <div class="saved-list">
+          <div class="saved-item">
+            <div class="saved-top">
+              <span class="saved-name">Bedsitter – Juja</span>
+              <span class="property-price">Ksh 12,000/m</span>
+            </div>
+            <span class="saved-agent">Agent: Campus Homes (Verified)</span>
+            <div class="saved-actions">
+              <span>View details</span>
+              <span>Remove</span>
+            </div>
+          </div>
+
+          <div class="saved-item">
+            <div class="saved-top">
+              <span class="saved-name">1 Bedroom Studio – Westlands</span>
+              <span class="property-price">Ksh 32,000/m</span>
+            </div>
+            <span class="saved-agent">Agent: Jane Mwangi (Verified)</span>
+            <div class="saved-actions">
+              <span>View details</span>
+              <span>Remove</span>
+            </div>
+          </div>
+
+          <div class="saved-item">
+            <div class="saved-top">
+              <span class="saved-name">2 Bedroom Apartment – Rongai</span>
+              <span class="property-price">Ksh 25,000/m</span>
+            </div>
+            <span class="saved-agent">Agent: Brian Otieno (Verified)</span>
+            <div class="saved-actions">
+              <span>View details</span>
+              <span>Remove</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tips section -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Tips: Avoid fake “agents”</h2>
+            <p class="card-sub">This matches your problem statement in the concept note.</p>
+          </div>
+        </div>
+
+        <ul class="tips-list">
+          <li><strong>1.</strong> Never pay deposits or viewing fees to people you have not verified.</li>
+          <li><strong>2.</strong> Use platforms where agents have profiles, ratings, and verification status.</li>
+          <li><strong>3.</strong> Avoid deals that sound “too good to be true” or very urgent.</li>
+          <li><strong>4.</strong> Confirm the agent’s office, license number, or registration where possible.</li>
+          <li><strong>5.</strong> Keep all payment records and written agreements.</li>
+        </ul>
+      </section>
+    </aside>
+  </main>
+
+  <footer>
+    SafeStay – Real Estate Listing & Agent Verification Prototype · Frontend lab dashboard only.
+  </footer>
+
+  <script>
+    // Optional: simulate showing the same user name across navbar and heading.
+    // In a real app you would get this from PHP session or backend.
+    const defaultName = "Jane";
+    const userNameNav = document.getElementById("userName");
+    const userNameHeading = document.getElementById("userNameHeading");
+
+    userNameNav.textContent = defaultName;
+    userNameHeading.textContent = defaultName;
+
+    function logout() {
+      alert("Logout simulated. You will be redirected to the landing page.");
+      window.location.href = "index.html";
+    }
+  </script>
+</body>
+</html>
